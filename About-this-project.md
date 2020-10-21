@@ -1,6 +1,6 @@
 # What are services and strategies?
 
-This library has two main objects: **servicces** and **strategies**. Services include strategies using composition. Strategies define mutable functionality. Each strategies for the concrete service have the same interface and various realization. And you can change realization just changing strategy using in service. Or you can create a new strategy, define your realization and use it in services.
+This library has two main objects: **services** and **strategies**. Services include strategies using composition. Strategies define mutable functionality. Each strategies for the concrete service have the same interface and various realization. And you can change realization just changing strategy using in service. Or you can create a new strategy, define your realization and use it in services.
 
 # How is this project organized?
 
