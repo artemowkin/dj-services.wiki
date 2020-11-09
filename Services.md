@@ -13,7 +13,7 @@ from .models import Post
 class PostService(BaseService):
     model = Post
 
-    def search(self, query)
+    def search(self, query):
         return self.model.objects.filter(title__icontains=query)
 ```
 
@@ -59,36 +59,34 @@ class PostService(BaseService):
         return self.strategy.search(*args, **kwargs)
 ```
 
+# BaseCRUDService
+
+This class is the base for all CRUD services. The subclass of this class should define the following attribute:
+
+* `model` - model service works with
+* `strategy_class` - `BaseCRUDStrategy` subclass with CRUD functionality realization
+
+`BaseCRUDService` define the default 5 methods:
+
+* `get_all()` - returns all model entry
+* `get_concrete()` - returns a concrete model entry
+* `create()` - creates a new model entry
+* `change()` - changes a concrete model entry
+* `delete()` - deletes a concrete model entry
+
+These methods are delegate control to strategy. To find out what arguments these methods take you can read about [Strategies](https://github.com/artemowkin/dj-services/wiki/Strategies)
+
 # CRUDService
 
-`dj-services` has `CRUDService` service. This service has basic CRUD functionality. You can use it if you want to Create/Read/Update/Delete your model entries
+`dj-services` has `CRUDService`. This service subclasses `BaseCRUDService` and works with `FormsCRUDStrategy`. It's simple service with CRUD functionality using forms for validation
 
 `CRUDService` has the following attributes:
 
-* `strategy_class` - by default `SimpleCRUDStrategy`. Strategy with CRUD functionality realization
+* `strategy_class` - by default `FormsCRUDStrategy`. Strategy with CRUD functionality realization using forms to validate data
 * `model` - model using in service logic. Inherited from `BaseService`
 * `form` - form using to create/change model entries. This attribute is **required**
 
-## About strategies for CRUDService
+`CRUDService` inherits 5 methods from `BaseCRUDService`: `get_all()`, `get_concrete()`, `create()`, `change()` and `delete()`. But `FormsCRUDStrategy` defines two more methods:
 
-Every strategy using in CRUDService must have the following methods:
-
-* `get_all` - this method using to get all model entries
-* `get_concrete` - this method using to get a concrete model entry
-* `create` - this method using to create a new model entry
-* `change` - this method using to change a concrete model entry
-* `delete` - this method using to delete a concrete model entry
-* `get_create_form` - this method returns form to create a new model entry
-* `get_change_form` - this method returns form to change a concrete entry
-
-## Methods
-
-`CRUDStrategy` has the following methods:
-
-* `get_all()` - returns `QuerySet` with all model entries
-* `get_concrete(pk)` - returns a concrete model entry with `pk`
-* `create(data)` - create a new model entry from `data`. `data` must be a dict with model fields and their values. This method uses `form` attribute to validate `data`. Returns a new model entry if `data` is valid. Else returns form with errors
-* `change(data, pk)` - change a concrete model entry with `pk` using `data`. `data` is a dict with fields and their new or old values. This method also uses `form` attribute to validate `data`. Returns a changed model entry if `data` is valid. Else returns form with errors
-* `delete(pk)` - deletes a concrete model entry with `pk`. Returns nothing
-* `get_create_form()` - returns blank form to create a new model entry
-* `get_change_form(pk)` - returns form with model entry with `pk` fields data
+* `get_create_form()` - returns form instance to create a new model entry
+* `get_change_form()` - returns form instance with changing model entry data
