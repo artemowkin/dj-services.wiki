@@ -61,7 +61,7 @@ class PostService(BaseService):
 
 # BaseCRUDService
 
-This class is the base for all CRUD services. The subclass of this class should define the following attribute:
+This class is the base for all CRUD services. The subclass of this class should define the following attributes:
 
 * `model` - model service works with
 * `strategy_class` - `BaseCRUDStrategy` subclass with CRUD functionality realization
