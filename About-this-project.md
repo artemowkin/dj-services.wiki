@@ -12,4 +12,4 @@ This module includes base classes for services and some most used services like 
 
 ## strategies.py
 
-This module includes base classes for strategies and most used strategies for some services like `SimpleCRUDStrategy` for `CRUDService`
+This module includes base classes for strategies and most used strategies for some services like `FormsCRUDStrategy` for `CRUDService`
